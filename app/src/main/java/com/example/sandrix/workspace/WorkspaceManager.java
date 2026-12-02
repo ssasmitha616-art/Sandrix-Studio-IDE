@@ -515,18 +515,8 @@ public final class WorkspaceManager {
 
     public File resolveBuildConfigFile(File projectDir) {
         if (projectDir == null) return null;
-        File[] candidates = {
-                new File(projectDir, "build.sd"),
-                new File(projectDir, "app/build.sd"),
-                new File(projectDir, "app/build.gradle"),
-                new File(projectDir, "app/build.gradle.kts"),
-                new File(projectDir, "build.gradle"),
-                new File(projectDir, "build.gradle.kts")
-        };
-        for (File c : candidates) {
-            if (c.exists() && c.isFile()) return c;
-        }
-        return candidates[0];
+        File f = com.example.sandrix.config.BuildSdParser.resolveBuildFile(projectDir);
+        return f != null ? f : new File(projectDir, "build.sd");
     }
 
     public File resolveAssetsDir(File projectDir) {

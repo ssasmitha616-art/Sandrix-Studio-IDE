@@ -145,7 +145,6 @@ public final class BuildEngineTask {
         if (appDir.isDirectory() && (new File(appDir, "src/main/AndroidManifest.xml").exists()
                 || new File(appDir, "AndroidManifest.xml").exists()
                 || new File(appDir, "build.gradle").exists()
-                || new File(appDir, "build.gradle.kts").exists()
                 || new File(appDir, "build.sd").exists())) {
             return appDir;
         }
@@ -185,12 +184,10 @@ public final class BuildEngineTask {
 
             // Stage 1: build.sd / build.gradle
             postStage(callback, Stage.CONFIG);
-            File buildSdFile = new File(projectDir, "build.sd");
-            File gradleFile = new File(projectDir, "build.gradle");
-            File gradleKtsFile = new File(projectDir, "build.gradle.kts");
-            File configSourceFile = buildSdFile.exists() ? buildSdFile
-                    : (gradleFile.isFile() ? gradleFile : (gradleKtsFile.isFile() ? gradleKtsFile : buildSdFile));
-            BuildSdParser.BuildSdConfig config = BuildSdParser.parseProjectConfig(projectDir);
+            File resolvedConfig = BuildSdParser.resolveBuildFile(projectDir);
+            File configSourceFile = resolvedConfig != null ? resolvedConfig : new File(projectDir, "build.sd");
+            BuildSdParser.BuildSdConfig config = BuildSdParser.parseProjectConfig(projectDir)
+                    .forVariant(releaseBuild); // debugImplementation / per-build-type buildConfigField
             if (configSourceFile.exists()) {
                 postLog(callback, "[CONFIG] Parsed " + configSourceFile.getName() + " -> " + config.toSummary(), false);
                 for (BuildSdParser.ParseWarning w : config.warnings) {

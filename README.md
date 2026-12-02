@@ -12,19 +12,17 @@ Sandrix Studio IDE is a lightweight, full-featured on-device Integrated Developm
 
 ### 🛠️ Real Android Build Pipeline
 * **Full Compilation:** Powered by **AAPT2** (resource linking), **ECJ** (Java compilation), **D8** (dexing), **R8** (code shrinking & obfuscation), zipalign, and APK signing.
-* **Self-hosting:** Sandrix Studio's own Android app module is buildable from its `app/build.gradle` configuration inside Sandrix Studio; its source and Gradle configuration can be edited in the IDE and used to build an updated APK.
 * **Play Store Ready:** Generate both **APK** and **Android App Bundle (AAB)** files directly on your device.
 * **Background Builds:** Builds run smoothly in the background with live progress notifications.
-* **Flexible Configuration:** Supports lightweight `build.sd` and Android Gradle configuration files (`build.gradle` and `build.gradle.kts`). Sandrix parses Android SDK/application settings, Java compatibility, build types, minification, ProGuard rules, Maven repositories, Maven coordinates, `files(...)`, and `fileTree(...)` dependencies, then feeds the parsed configuration into its on-device native build pipeline.
+* **Flexible Configuration:** Supports both lightweight `build.sd` files and standard `build.gradle` configurations.
 
 ### 💻 Smart Code Editor & UI Tools
-* **Multi-Language Support:** Syntax highlighting for **Java**, **XML**, `build.sd`, and Gradle build files with project indexing and IntelliSense code completion.
+* **Multi-Language Support:** Syntax highlighting for **Java**, **XML**, and `build.sd` with project indexing and IntelliSense code completion.
 * **Live XML Layout Preview:** Design your UI in XML and view real-time renders side-by-side in Split Mode.
 * **Layout Inspector:** Inspect view hierarchies and properties visually.
 * **Resource & Manifest Managers:** Easily manage strings, colors, drawables, assets, and `AndroidManifest.xml`.
 
 ### 📦 Dependency & Signing Management
-* **Gradle Project Import:** Open a conventional Android project and Sandrix selects the `app` module's Gradle file when the root file only declares plugin versions. Gradle files are parsed by Sandrix; arbitrary Gradle plugin scripts and Gradle task execution are not required by the native build engine.
 * **Maven & AAR Support:** Add external libraries (AppCompat, Material Design, etc.) and custom Maven repositories effortlessly.
 * **Built-in Keystore Generator:** Create signing keys and sign release builds without external tools.
 * **APK Analyzer:** Inspect the contents, dex files, and resources inside any built APK.

@@ -57,11 +57,11 @@ import java.util.regex.Pattern;
 /**
  * Custom Android IDE Code Editor supporting:
  * <ul>
- *     <li>Syntax highlighting for {@code .java}, {@code .xml}, {@code .sd}, and Gradle build files.</li>
+ *     <li>Syntax highlighting for {@code .java}, {@code .xml}, and {@code .sd} ({@code build.sd}).</li>
  *     <li>Line-number gutter with synchronized vertical scrolling and error-line markers.</li>
  *     <li>Context-aware IntelliSense auto-completion overlay for Java keywords, Android classes
  *     ({@code Activity}, {@code Intent}, {@code Toast}, {@code View}), XML layout tags/attributes,
- *     and {@code build.sd}/Gradle configuration directives.</li>
+ *     and {@code build.sd} DSL directives.</li>
  * </ul>
  */
 public class CodeEditorView extends FrameLayout {
@@ -70,7 +70,6 @@ public class CodeEditorView extends FrameLayout {
         JAVA,
         XML,
         SANDRIX_SD,
-        GRADLE,
         PLAIN;
 
         public static Language fromFileName(String fileName) {
@@ -79,7 +78,6 @@ public class CodeEditorView extends FrameLayout {
             if (lower.endsWith(".java")) return JAVA;
             if (lower.endsWith(".xml")) return XML;
             if (lower.endsWith(".sd")) return SANDRIX_SD;
-            if (lower.endsWith(".gradle") || lower.endsWith(".gradle.kts")) return GRADLE;
             return PLAIN;
         }
     }
@@ -258,8 +256,6 @@ public class CodeEditorView extends FrameLayout {
 
     private static final Pattern SD_KEYWORDS = Pattern.compile(
             "\\b(compileSdk|minSdk|targetSdk|versionCode|versionName|namespace|applicationId|dependencies|implementation|api|compileOnly|android)\\b");
-    private static final Pattern GRADLE_KEYWORDS = Pattern.compile(
-            "\\b(plugins|android|defaultConfig|buildTypes|debug|release|dependencies|repositories|implementation|api|compileOnly|runtimeOnly|annotationProcessor|compileSdk|compileSdkVersion|minSdk|minSdkVersion|targetSdk|targetSdkVersion|namespace|applicationId|versionCode|versionName|multiDexEnabled|compileOptions|sourceCompatibility|targetCompatibility|JavaVersion|VERSION_17|google|mavenCentral|maven|fileTree|files|proguardFiles|minifyEnabled|shrinkResources)\\b");
 
     private static final List<SuggestionItem> JAVA_SUGGESTIONS = Arrays.asList(
             new SuggestionItem("CLS", "AppCompatActivity", "AppCompatActivity", 0),
@@ -844,12 +840,10 @@ public class CodeEditorView extends FrameLayout {
             colorizeInStrings(editable, text, XML_HEX_COLOR, numColor, Typeface.NORMAL, tokenMask);
             colorizeInStrings(editable, text, XML_RESOURCE_REF, androidResColor, Typeface.BOLD, tokenMask);
             colorizeOutsideComments(editable, text, XML_ENTITY, annColor, Typeface.NORMAL, tokenMask);
-        } else if (language == Language.SANDRIX_SD || language == Language.GRADLE) {
+        } else if (language == Language.SANDRIX_SD) {
             applyCommentsAndStrings(editable, text, CODE_COMMENT_OR_STRING, tokenMask, strColor, cmtColor);
             colorizeUnmasked(editable, text, NUMBER_LITERAL, numColor, Typeface.NORMAL, tokenMask);
-            colorizeUnmasked(editable, text,
-                    language == Language.GRADLE ? GRADLE_KEYWORDS : SD_KEYWORDS,
-                    kwColor, Typeface.BOLD, tokenMask);
+            colorizeUnmasked(editable, text, SD_KEYWORDS, kwColor, Typeface.BOLD, tokenMask);
         }
     }
 
@@ -1108,7 +1102,7 @@ public class CodeEditorView extends FrameLayout {
             basePool = JAVA_SUGGESTIONS;
         } else if (language == Language.XML) {
             basePool = XML_SUGGESTIONS;
-        } else if (language == Language.SANDRIX_SD || language == Language.GRADLE) {
+        } else if (language == Language.SANDRIX_SD) {
             basePool = SD_SUGGESTIONS;
         } else {
             basePool = Collections.emptyList();
