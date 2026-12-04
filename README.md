@@ -63,6 +63,6 @@ Found a bug, have a feature request (like Kotlin support!), or want to contribut
 ---
 
 ## 👨‍💻 Author
-Created with passion by **Sandaru Sasmitha** ([Sandrix Developers PVT (LTD)](https://github.com)).
+Created with passion by ** ([Sandrix Developers PVT (LTD)](https://github.com)) **.
 
 *© 2026 Sandrix Studio. All rights reserved.*
