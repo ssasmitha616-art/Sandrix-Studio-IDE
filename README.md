@@ -11,7 +11,7 @@ Sandrix Studio IDE is a lightweight, full-featured on-device Integrated Developm
 ## ✨ Key Features
 
 ### 🛠️ Real Android Build Pipeline
-* **Full Compilation:** Powered by **AAPT2** (resource linking), **ECJ** (Java compilation), **D8** (dexing), **R8** (code shrinking & obfuscation), zipalign, and APK signing.
+* **Full Compilation:** Powered by **AAPT2** (resource linking), **Kotlinc** (kotlin compilation), **ECJ** (Java compilation), **D8** (dexing), **R8** (code shrinking & obfuscation), zipalign, and APK signing.
 * **Play Store Ready:** Generate both **APK** and **Android App Bundle (AAB)** files directly on your device.
 * **Background Builds:** Builds run smoothly in the background with live progress notifications.
 * **Flexible Configuration:** Supports both lightweight `build.sd` files and standard `build.gradle` configurations.
@@ -35,9 +35,9 @@ Sandrix Studio IDE is a lightweight, full-featured on-device Integrated Developm
 ---
 
 ## 📱 System Requirements
-* **OS:** Android 7.0 (Nougat) or newer
+* **OS:** Android 9.0 (Nougat) or newer
 * **Architecture:** 64-bit ARM (`arm64-v8a`)
-* **RAM:** Optimized for low-spec devices (**2GB RAM** or higher)
+* **RAM:** Optimized for low-spec devices (**1GB RAM** or higher)
 
 ---
 
@@ -51,18 +51,21 @@ Sandrix Studio IDE is a lightweight, full-featured on-device Integrated Developm
 
 ## 🎥 Video Demo & Tutorials
 Watch Sandrix Studio IDE in action on our official YouTube channel:
-* 📺 [Build an Android App on Your Phone (No PC) | Sandrix Studio IDE](https://youtube.com)
+* 📺 [Build an Android App on Your Phone (No PC) | Sandrix Studio IDE](https://youtube.com/@sandrixstudio)
 
 ---
 
 ## 🤝 Contributing & Feedback
-Found a bug, have a feature request (like Kotlin support!), or want to contribute?
-* Open an issue on [GitHub Issues](https://github.com).
+Found a bug, have a feature request, or want to contribute?
+* Open an issue on [GitHub Issues](https://github.com/ssasmitha616-art/Sandrix-Studio-IDE/issues/).
 * Star ⭐ this repository to support the project and help more mobile developers discover it!
+
+
+### KOTLIN SUPPORT ADDED.YOU CAN COMPILE KOTLIN,JAVA,XML PROJECTS DERELICTLY.
 
 ---
 
 ## 👨‍💻 Author
-Created with passion by ** ([Sandrix Developers PVT (LTD)](https://github.com)) **.
+Created with passion by ** ([Sandrix Developers PVT (LTD)](https://github.com/ssasmitha616-art/)) **.
 
-*© 2026 Sandrix Studio. All rights reserved.*
+© 2026 Sandrix Studio. All rights reserved.
