@@ -2,7 +2,7 @@
 
 **Build, Compile, Debug, and Sign Android Apps Directly on Your Phone — No PC Required.**
 
-Sandrix Studio IDE is a lightweight, full-featured on-device Integrated Development Environment (IDE) designed specifically to empower developers on low-spec Android devices. Built entirely on a **2GB RAM Nokia 3.4**, this IDE proves that you don't need expensive hardware to create production-ready Android applications.
+Sandrix Studio IDE is a lightweight, full-featured on-device Integrated Development Environment (IDE) designed specifically to empower developers on low-spec Android devices. Built entirely on a **2GB RAM PHONE**, this IDE proves that you don't need expensive hardware to create production-ready Android applications.
 
 > 💡 **Fun Fact:** Sandrix Studio IDE is **100% self-hosting** — its own source code can be edited, compiled, and built directly inside Sandrix Studio IDE on a phone!
 
